@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Professional Portfolio</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      color: #333;
+    }
+    header {
+      background: #1e293b;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    header h1 { margin: 0; font-size: 1.5rem; }
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; }
+    nav ul li { margin-left: 1.5rem; }
+    nav ul li a { color: white; text-decoration: none; font-weight: bold; }
+    .menu-toggle { display: none; cursor: pointer; }
+    .menu-toggle div {
+      width: 25px; height: 3px; background: white; margin: 5px 0;
+    }
+    @media (max-width: 768px) {
+      nav ul { display: none; flex-direction: column; background: #1e293b; position: absolute; top: 60px; right: 0; width: 200px; }
+      nav ul.active { display: flex; }
+      .menu-toggle { display: block; }
+    }
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 3rem 1rem;
+      background: linear-gradient(135deg, #1e293b, #334155);
+      color: white;
+    }
+    .hero img.profile-pic {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .hero h2 { font-size: 2rem; margin: 0.5rem 0; }
+    .hero p { max-width: 600px; }
+    section {
+      padding: 3rem 1rem;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+    .project-card:hover { transform: translateY(-5px); }
+    .project-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+    .project-card h3 { margin-top: 0; }
+    .project-card p { font-size: 0.95rem; color: #555; }
+    .project-card a {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.5rem 1rem;
+      background: #1e293b;
+      color: white;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    form input, form textarea {
+      padding: 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    form button {
+      padding: 0.8rem;
+      border: none;
+      background: #1e293b;
+      color: white;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    footer {
+      background: #1e293b;
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Portfolio</h1>
+    <div class="menu-toggle" id="menu-toggle">
+      <div></div><div></div><div></div>
+    </div>
+    <nav>
+      <ul id="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img src="my profile pic.jpg" alt="Profile Picture" class="profile-pic">
+    <h2>Welcome to My Portfolio</h2>
+    <p>Discover my works, skills, and projects as I grow in technology and innovation.</p>
+  </section>
+
+  <section id="projects">
+    <h2>Selected Projects</h2>
+    <div class="projects">
+      <div class="project-card">
+        <img src="business arch.jpg" alt="DreamTech Architect Project">
+        <h3>DreamTech Architect</h3>
+        <p>An architectural project showcasing innovative design and planning solutions.</p>
+        <a href="drem.html" target="_blank">View Project</a>
+      </div>
+      <div class="project-card">
+        <img src="flight booking.jpg" alt="Flight Booking System Project">
+        <h3>Flight Booking System</h3>
+        <p>A web-based system for booking and managing flights with a user-friendly interface.</p>
+        <a href="flightbooking.html" target="_blank">View Project</a>
+      </div>
+      <div class="project-card">
+        <img src="form mssn.jpg" alt="MSSN Member Registration Form Project">
+        <h3>MSSN Member Registration Form</h3>
+        <p>A digital registration platform for MSSN members to streamline data collection.</p>
+        <a href="mssnindex.html" target="_blank">View Project</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form id="contact-form">
+      <input type="text" name="full name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <input type="subject" name="subject" placeholder="Subject" required>
+      <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+    <p id="form-status"></p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 My Portfolio. All Rights Reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script>
+    (function(){
+      emailjs.init("6P8yMMGYH2qdpeBaP");
+    })();
+
+    document.getElementById('contact-form').addEventListener('submit', function(event) {
+      event.preventDefault();
+      emailjs.sendForm('service_4hbqnwo', 'template_2qjw4hp', this)
+        .then(() => {
+          document.getElementById('form-status').innerText = "Message sent successfully! see you via email";
+          this.reset();
+        }, (err) => {
+          document.getElementById('form-status').innerText = "Failed to send message.";
+        });
+    });
+
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('menu');
+    toggle.addEventListener('click', () => {
+      menu.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>

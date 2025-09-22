@@ -1,0 +1,356 @@
+<!doctype html> 
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio — Yahaya Muhammad</title>
+  <meta name="description" content="Professional portfolio and contact site." />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --card:#0b1220;
+      --muted:#98a0b3;
+      --accent:#3b82f6; /* blue */
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      --max-w:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,var(--bg),#071022);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:32px 18px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--max-w);
+    }
+
+    /* NAV */
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:28px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;color:var(--accent)
+    }
+    .brand svg{filter:drop-shadow(0 3px 8px rgba(59,130,246,0.12))}
+
+    .nav-links{
+      display:flex;gap:18px;align-items:center;
+    }
+    .nav-links a{
+      color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600;
+    }
+    .nav-links a:hover{color:#fff;background:var(--glass)}
+
+    /* Hamburger for small screens */
+    .hamburger{display:none;background:transparent;border:0;color:var(--muted);}
+
+    /* HERO */
+    .grid{
+      display:grid;
+      grid-template-columns:1fr 420px;
+      gap:28px;
+      align-items:start;
+    }
+
+    .card{
+      background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    h1{margin:0 0 8px 0;font-size:28px}
+    p.lead{color:var(--muted);margin:0 0 18px 0}
+
+    .about-meta{display:flex;gap:12px;flex-wrap:wrap}
+    .chip{background:rgba(255,255,255,0.03);padding:8px 12px;border-radius:999px;font-weight:600;color:var(--muted);}
+
+    /* CONTACT */
+    form{display:flex;flex-direction:column;gap:12px}
+    label{font-size:13px;color:var(--muted);font-weight:600}
+    input[type="text"], input[type="email"], textarea, select{
+      background:transparent;border:1px solid rgba(255,255,255,0.04);padding:12px;border-radius:10px;color:inherit;font-size:14px;outline:none
+    }
+    textarea{min-height:120px;resize:vertical}
+    .btn{background:linear-gradient(90deg,var(--accent),#60a5fa);padding:12px 14px;border-radius:10px;border:0;color:#022;cursor:pointer;font-weight:700}
+    .btn:active{transform:translateY(1px)}
+
+    .side-profile{display:flex;flex-direction:column;gap:12px;align-items:center}
+    .avatar{
+      width:140px;height:140px;border-radius:20px;overflow:hidden;
+      border:2px solid rgba(255,255,255,0.05);box-shadow:0 4px 12px rgba(0,0,0,0.4)
+    }
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+
+    .skill-list{display:flex;flex-direction:column;gap:8px;width:100%}
+    .skill{display:flex;justify-content:space-between;padding:10px;border-radius:10px;background:rgba(255,255,255,0.02)}
+
+    /* Social links */
+    .social-links{display:flex;flex-direction:column;gap:10px;margin-top:14px;width:100%}
+    .social-links a{display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;text-decoration:none;color:var(--muted);background:rgba(255,255,255,0.02);font-weight:600;font-size:14px}
+    .social-links a:hover{background:var(--glass);color:#fff}
+    .social-links svg{flex-shrink:0}
+
+    /* footer */
+    .footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* responsive */
+    @media (max-width:900px){
+      .grid{grid-template-columns:1fr}
+      .nav-links{display:none}
+      .hamburger{display:block}
+      .container{padding-bottom:24px}
+    }
+
+    /* mobile drawer */
+    .drawer{position:fixed;top:0;right:-100%;height:100vh;width:280px;background:linear-gradient(180deg,#071022,#061226);box-shadow:-20px 0 40px rgba(0,0,0,0.6);transition:right .28s ease;border-left:1px solid rgba(255,255,255,0.02);padding:24px}
+    .drawer.open{right:0}
+    .drawer .close{display:flex;justify-content:flex-end}
+    .drawer a{display:block;padding:12px 6px;color:var(--muted);text-decoration:none;border-radius:8px}
+    .drawer a:hover{color:#fff;background:var(--glass)}
+
+    /* small helper */
+    .muted{color:var(--muted)}
+    .success{background:linear-gradient(90deg,#34d399,#10b981);padding:10px;border-radius:10px;color:#022;font-weight:700}
+    .error{background:linear-gradient(90deg,#fb7185,#f43f5e);padding:10px;border-radius:10px;color:#fff;font-weight:700}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <div class="brand">
+        <!-- brand icon -->
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#g)"/><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#60a5fa"/></linearGradient></defs></svg>
+        Yahaya M. T.
+      </div>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </nav>
+
+    <div class="grid">
+      <!-- main column -->
+      <section class="card">
+        <h1 id="about">Hello — I'm Muhammad Tohir</h1>
+        <p class="lead">An Information Technology student and developer. I build clean, accessible web experiences and reliable small apps. I value professionalism and clear design.</p>
+
+        <div class="about-meta">
+          <div class="chip">Web Developer</div>
+          <div class="chip">C++ • Python</div>
+          <div class="chip">UI/UX</div>
+          <div class="chip">ICT Enthusiast</div>
+        </div>
+
+        <hr style="margin:18px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)">
+
+        <!-- Projects Section -->
+        <h3 id="work">Selected Projects</h3>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px">
+          <div class="card" style="padding:12px">
+            <strong>DreamTech Konsult Website</strong>
+            <div class="muted" style="margin-top:6px">
+              A modern and responsive business website designed for DreamTech Konsult.
+            </div>
+          </div>
+          <div class="card" style="padding:12px">
+            <strong>Flight Booking System</strong>
+            <div class="muted" style="margin-top:6px">
+              An online flight booking platform with smooth user experience.
+            </div>
+          </div>
+          <div class="card" style="padding:12px">
+            <strong>MSSN Form Registration</strong>
+            <div class="muted" style="margin-top:6px">
+              A simple and secure registration system for MSSN members.
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px">
+          <a href="ed.html" target="_blank" 
+             style="display:inline-block;background:var(--accent);color:#fff;
+                    padding:10px 16px;border-radius:10px;font-weight:700;
+                    text-decoration:none">
+            View My Projects
+          </a>
+        </div>
+
+        <hr style="margin:18px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)">
+
+        <h3 id="contact">Contact me</h3>
+        <p class="muted" style="margin-top:6px">Fill the form, Lets get your kind Feedback.</p>
+
+        <div id="formWrap" class="card" style="margin-top:10px;">
+          <form id="contact-form">
+            <div>
+              <label for="from_name">Full Name</label>
+              <input id="from_name" name="from_name" type="text" required placeholder="Your full name">
+            </div>
+            <div>
+              <label for="from_email">Email</label>
+              <input id="from_email" name="from_email" type="email" required placeholder="you@example.com">
+            </div>
+            <div>
+              <label for="subject">Subject</label>
+              <input id="subject" name="subject" type="text" placeholder="Subject (optional)">
+            </div>
+            <div>
+              <label for="message">Message</label>
+              <textarea id="message" name="message" required placeholder="Write your message..."></textarea>
+            </div>
+            <div style="display:flex;gap:12px;align-items:center;margin-top:6px">
+              <button type="submit" class="btn">Send message</button>
+              <div id="status" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- side column -->
+      <aside class="side-profile card">
+        <div class="avatar">
+          <img src="my profile pic.jpg" alt="Yahaya Muhammad Profile Picture">
+        </div>
+        <div style="text-align:center">
+          <div style="font-weight:800">Muhammad Tohir</div>
+          <div class="muted" style="font-size:13px">Information Technology • CUSTECH</div>
+        </div>
+
+        <div style="width:100%">
+          <h4 style="margin:10px 0 8px 0">Skills</h4>
+          <div class="skill-list">
+            <div class="skill"><div>HTML / CSS</div><div class="muted">Advanced</div></div>
+            <div class="skill"><div>JavaScript</div><div class="muted">Intermediate</div></div>
+            <div class="skill"><div>Python / C++</div><div class="muted">Intermediate</div></div>
+          </div>
+        </div>
+
+        <div style="width:100%">
+          <h4 style="margin:12px 0 8px 0">Other</h4>
+          <div class="muted">Available for freelancing • Open to collaborations</div>
+        </div>
+
+        <div style="width: 100%;">
+          <h4 style="margin: 12px 0 8px 0">Testimonies</h4>
+          <div class="muted">"Muhammad Tohir is a fast learner and was a reliable part of our most IT projects team." -<i>Dr. A Alfa HOD IFT/LIS</i></div>
+        </div>
+
+        <!-- Social Media Links -->
+        <div style="width:100%">
+          <h4 style="margin:12px 0 8px 0">Connect with me</h4>
+          <div class="social-links">
+            <a href="https://github.com/yahayamtug22180-lab" target="_blank">GitHub</a>
+            <a href="https://x.com/TohirYahay38736" target="_blank">X (Twitter)</a>
+            <a href="https://wa.me/2348072532413" target="_blank">WhatsApp</a>
+            <a href="tel:+2348141583559">Phone</a>
+            <a href="mailto:yahyatohir2003@gmail.com">Email</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="footer">© <span id="year"></span> Muhammad Tohir — Built with care and professionalism.</div>
+  </div>
+
+  <!-- Mobile drawer -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="close"><button id="closeDrawer" aria-label="Close menu">✕</button></div>
+    <nav style="margin-top:12px;display:flex;flex-direction:column;gap:6px">
+      <a href="#about" onclick="closeDrawer()">About</a>
+      <a href="#work" onclick="closeDrawer()">Work</a>
+      <a href="#contact" onclick="closeDrawer()">Contact</a>
+    </nav>
+  </div>
+
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3.2.0/dist/email.min.js"></script>
+  <script>
+    const EMAILJS_PUBLIC_KEY = '6P8yMMGYH2qdpeBaP';
+    const EMAILJS_SERVICE_ID = 'service_4hbqnwo';
+    const EMAILJS_TEMPLATE_ID = 'template_2qjw4hp';
+
+    (function(){
+      if(window.emailjs && typeof window.emailjs.init === 'function'){
+        emailjs.init(EMAILJS_PUBLIC_KEY);
+      }
+    })();
+
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('status');
+    const year = document.getElementById('year');
+    year.textContent = new Date().getFullYear();
+
+    function showStatus(message, type){
+      status.innerHTML = '<div class="'+(type==='ok'?'success':'error')+'">'+message+'</div>';
+      setTimeout(()=>{ status.innerHTML = '' }, 6000);
+    }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = form.from_name.value.trim();
+      const email = form.from_email.value.trim();
+      const message = form.message.value.trim();
+      if(!name || !email || !message){
+        showStatus('Please complete required fields.', 'err');
+        return;
+      }
+      const btn = form.querySelector('button[type="submit"]');
+      const originalTxt = btn.textContent;
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+      if(!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY || EMAILJS_PUBLIC_KEY.includes('YOUR')){
+        showStatus('EmailJS is not configured. Replace placeholders in the code with your EmailJS keys.', 'err');
+        btn.textContent = originalTxt; btn.disabled = false; return;
+      }
+      emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, this)
+        .then(function(){
+          showStatus('Done! thank you! see you via email', 'ok');
+          form.reset();
+        }, function(err){
+          console.error('EmailJS error', err);
+          showStatus('Sending failed. Please try again later.', 'err');
+        })
+        .finally(()=>{ btn.textContent = originalTxt; btn.disabled = false; });
+    });
+
+    const hamburger = document.getElementById('hamburger');
+    const drawer = document.getElementById('drawer');
+    const closeDrawerBtn = document.getElementById('closeDrawer');
+
+    function openDrawer(){ drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false'); }
+    function closeDrawer(){ drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); }
+    window.closeDrawer = closeDrawer;
+
+    hamburger.addEventListener('click', openDrawer);
+    closeDrawerBtn.addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeDrawer(); });
+  </script>
+</body>
+</html>
